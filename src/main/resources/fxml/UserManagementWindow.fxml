@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.UserManagementController" 
+            styleClass="user-management-window">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header-container">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="👤 User Management" styleClass="header-title"/>
+                    <Label text="Manage system users and permissions" styleClass="header-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="➕ Add User" onAction="#onAddUser" styleClass="add-button"/>
+                <Button text="🔄 Refresh" onAction="#onRefresh" styleClass="refresh-button"/>
+                <Button text="❌ Close" onAction="#onClose" styleClass="close-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="20" styleClass="main-content">
+            
+            <!-- Search and Filter Section -->
+            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="search-section">
+                <Label text="Search:" styleClass="label"/>
+                <TextField fx:id="searchField" promptText="Search by name, email, or ID" prefWidth="300"/>
+                <Button text="🔍 Search" onAction="#onSearch" styleClass="search-button"/>
+                <Button text="Clear" onAction="#onClearSearch" styleClass="clear-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Filter by Role:" styleClass="label"/>
+                <ComboBox fx:id="roleFilterComboBox" prefWidth="150">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="All Roles"/>
+                            <String fx:value="Admin"/>
+                            <String fx:value="Consumer"/>
+                            <String fx:value="Operator"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+            
+            <!-- Users Table -->
+            <TableView fx:id="usersTable" prefHeight="400" styleClass="data-table">
+                <columns>
+                    <TableColumn text="User ID" fx:id="userIdColumn" prefWidth="100"/>
+                    <TableColumn text="Username" fx:id="usernameColumn" prefWidth="150"/>
+                    <TableColumn text="Email" fx:id="emailColumn" prefWidth="200"/>
+                    <TableColumn text="Role" fx:id="roleColumn" prefWidth="100"/>
+                    <TableColumn text="Status" fx:id="statusColumn" prefWidth="100"/>
+                    <TableColumn text="Last Login" fx:id="lastLoginColumn" prefWidth="150"/>
+                    <TableColumn text="Actions" fx:id="actionsColumn" prefWidth="200"/>
+                </columns>
+            </TableView>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button text="✏️ Edit Selected" onAction="#onEditUser" styleClass="edit-button"/>
+                <Button text="🗑️ Delete Selected" onAction="#onDeleteUser" styleClass="delete-button"/>
+                <Button text="🔒 Reset Password" onAction="#onResetPassword" styleClass="reset-button"/>
+                <Button text="👁️ View Details" onAction="#onViewDetails" styleClass="view-button"/>
+            </HBox>
+            
+        </VBox>
+    </center>
+    
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="👤 Smart Electricity Billing System - User Management" styleClass="footer-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

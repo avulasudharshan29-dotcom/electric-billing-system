@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.VoltageAlertsController" 
+            styleClass="voltage-alerts-window">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header-container">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="⚠️ Voltage Alerts &amp; Monitoring" styleClass="header-title"/>
+                    <Label text="Real-time voltage monitoring and alert management" styleClass="header-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🔄 Refresh" onAction="#onRefresh" styleClass="refresh-button"/>
+                <Button text="⚙️ Settings" onAction="#onSettings" styleClass="settings-button"/>
+                <Button text="❌ Close" onAction="#onClose" styleClass="close-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="20" styleClass="main-content">
+            
+            <!-- Current Status Section -->
+            <HBox spacing="20" styleClass="status-section">
+                <VBox spacing="10" styleClass="status-card normal">
+                    <Label text="🟢 Normal" styleClass="status-title"/>
+                    <Label fx:id="normalCountLabel" text="0" styleClass="status-count"/>
+                    <Label text="Customers" styleClass="status-label"/>
+                </VBox>
+                <VBox spacing="10" styleClass="status-card warning">
+                    <Label text="🟡 Warning" styleClass="status-title"/>
+                    <Label fx:id="warningCountLabel" text="0" styleClass="status-count"/>
+                    <Label text="Customers" styleClass="status-label"/>
+                </VBox>
+                <VBox spacing="10" styleClass="status-card critical">
+                    <Label text="🔴 Critical" styleClass="status-title"/>
+                    <Label fx:id="criticalCountLabel" text="0" styleClass="status-count"/>
+                    <Label text="Customers" styleClass="status-label"/>
+                </VBox>
+                <VBox spacing="10" styleClass="status-card offline">
+                    <Label text="⚫ Offline" styleClass="status-title"/>
+                    <Label fx:id="offlineCountLabel" text="0" styleClass="status-count"/>
+                    <Label text="Customers" styleClass="status-label"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Filter and Search Section -->
+            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-section">
+                <Label text="Filter by Status:" styleClass="label"/>
+                <ComboBox fx:id="statusFilterComboBox" prefWidth="150">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="All Alerts"/>
+                            <String fx:value="Critical"/>
+                            <String fx:value="Warning"/>
+                            <String fx:value="Normal"/>
+                            <String fx:value="Offline"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+                <Label text="Customer ID:" styleClass="label"/>
+                <TextField fx:id="customerIdField" promptText="Enter Customer ID" prefWidth="150"/>
+                <Button text="🔍 Filter" onAction="#onFilter" styleClass="filter-button"/>
+                <Button text="Clear" onAction="#onClearFilter" styleClass="clear-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="📊 View Chart" onAction="#onViewChart" styleClass="chart-button"/>
+            </HBox>
+            
+            <!-- Alerts Table -->
+            <TableView fx:id="alertsTable" prefHeight="300" styleClass="data-table">
+                <columns>
+                    <TableColumn text="Alert ID" fx:id="alertIdColumn" prefWidth="100"/>
+                    <TableColumn text="Customer ID" fx:id="customerIdColumn" prefWidth="100"/>
+                    <TableColumn text="Customer Name" fx:id="customerNameColumn" prefWidth="150"/>
+                    <TableColumn text="Voltage (V)" fx:id="voltageColumn" prefWidth="100"/>
+                    <TableColumn text="Status" fx:id="statusColumn" prefWidth="100"/>
+                    <TableColumn text="Alert Type" fx:id="alertTypeColumn" prefWidth="120"/>
+                    <TableColumn text="Timestamp" fx:id="timestampColumn" prefWidth="150"/>
+                    <TableColumn text="Actions" fx:id="actionsColumn" prefWidth="150"/>
+                </columns>
+            </TableView>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button text="✅ Mark as Resolved" onAction="#onMarkResolved" styleClass="resolve-button"/>
+                <Button text="📧 Send Alert" onAction="#onSendAlert" styleClass="send-button"/>
+                <Button text="📋 Export Log" onAction="#onExportLog" styleClass="export-button"/>
+                <Button text="🗑️ Clear Old Alerts" onAction="#onClearOldAlerts" styleClass="clear-button"/>
+            </HBox>
+            
+        </VBox>
+    </center>
+    
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="⚠️ Smart Electricity Billing System - Voltage Monitoring" styleClass="footer-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Monitoring active" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

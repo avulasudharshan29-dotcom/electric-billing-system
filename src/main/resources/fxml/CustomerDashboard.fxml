@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.CustomerDashboardController" 
+            styleClass="customer-dashboard"
+            stylesheets="@../styles/enhanced-ui.css">
+    
+    <!-- Header Section -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="⚡ Customer Portal" styleClass="main-title"/>
+                    <Label text="Voltoria - Customer Dashboard" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🚪 Logout" onAction="#onLogout" styleClass="logout-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <VBox styleClass="main-content" spacing="40" alignment="CENTER">
+            
+            <!-- Welcome Section -->
+            <VBox styleClass="welcome-section" spacing="15" alignment="CENTER">
+                <Label fx:id="customerNameLabel" text="👋 Welcome, Customer!" styleClass="welcome-title"/>
+                <Label text="Manage your electricity usage and billing efficiently" styleClass="welcome-subtitle"/>
+            </VBox>
+            
+            <!-- Feature Buttons Grid -->
+            <GridPane styleClass="feature-grid" hgap="30" vgap="30" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="250" maxWidth="300"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="250" maxWidth="300"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="250" maxWidth="300"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints vgrow="ALWAYS" minHeight="200"/>
+                </rowConstraints>
+                
+                <!-- Voltage Spike Alerts Card -->
+                <VBox styleClass="feature-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <VBox styleClass="card-content" spacing="20" alignment="CENTER">
+                        <Label text="⚡" styleClass="card-icon"/>
+                        <Label text="Voltage Spike Alerts" styleClass="card-title"/>
+                        <Label text="Monitor voltage spikes and receive instant notifications" 
+                               styleClass="card-description" wrapText="true"/>
+                        <Button text="View Alerts" onAction="#onVoltageSpikeAlerts" 
+                                styleClass="card-button"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Billing System Card -->
+                <VBox styleClass="feature-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <VBox styleClass="card-content" spacing="20" alignment="CENTER">
+                        <Label text="💳" styleClass="card-icon"/>
+                        <Label text="Billing System" styleClass="card-title"/>
+                        <Label text="View bills, make payments, and manage your account" 
+                               styleClass="card-description" wrapText="true"/>
+                        <Button text="Open Billing" onAction="#onBillingSystem" 
+                                styleClass="card-button"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Energy Forecast Card -->
+                <VBox styleClass="feature-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <VBox styleClass="card-content" spacing="20" alignment="CENTER">
+                        <Label text="📈" styleClass="card-icon"/>
+                        <Label text="Energy Forecast" styleClass="card-title"/>
+                        <Label text="Predict your future energy consumption and costs" 
+                               styleClass="card-description" wrapText="true"/>
+                        <Button text="View Forecast" onAction="#onEnergyForecast" 
+                                styleClass="card-button"/>
+                    </VBox>
+                </VBox>
+            </GridPane>
+            
+            <!-- Additional Features Row -->
+            <HBox styleClass="additional-features" spacing="30" alignment="CENTER">
+                <VBox styleClass="quick-action-card" spacing="15" alignment="CENTER">
+                    <Label text="🌱" styleClass="action-icon"/>
+                    <Label text="Eco Features" styleClass="action-title"/>
+                    <VBox styleClass="action-buttons" spacing="10">
+                        <Button text="🌍 Carbon Footprint" onAction="#onCarbonFootprint" 
+                                styleClass="quick-action-button"/>
+                        <Button text="💡 Energy Tips" onAction="#onEnergyTips" 
+                                styleClass="quick-action-button"/>
+                    </VBox>
+                </VBox>
+                
+                <VBox styleClass="stats-card" spacing="15" alignment="CENTER">
+                    <Label text="📊" styleClass="action-icon"/>
+                    <Label text="Account Status" styleClass="action-title"/>
+                    <VBox styleClass="stats-content" spacing="8">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Current Bill:" styleClass="stat-label"/>
+                            <Label fx:id="currentBillLabel" text="₹0.00" styleClass="stat-value"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Last Payment:" styleClass="stat-label"/>
+                            <Label fx:id="lastPaymentLabel" text="N/A" styleClass="stat-value"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Account Status:" styleClass="stat-label"/>
+                            <Label fx:id="accountStatusLabel" text="Active" styleClass="stat-value"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+            
+        </VBox>
+    </center>
+    
+    <!-- Footer Section -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="Customer Portal - Voltoria" styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

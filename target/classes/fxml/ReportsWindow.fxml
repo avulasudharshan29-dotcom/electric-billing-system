@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.ReportsController" 
+            styleClass="reports-window">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header-container">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="📊 Reports Dashboard" styleClass="header-title"/>
+                    <Label text="Consumption &amp; Billing Analytics" styleClass="header-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🔄 Refresh" onAction="#onRefresh" styleClass="refresh-button"/>
+                <Button text="📤 Export" onAction="#onExport" styleClass="export-button"/>
+                <Button text="❌ Close" onAction="#onClose" styleClass="close-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <TabPane styleClass="reports-tab-pane">
+            <tabs>
+                <!-- Consumption Reports Tab -->
+                <Tab text="📈 Consumption Reports">
+                    <VBox spacing="20" styleClass="tab-content">
+                        <HBox spacing="15" alignment="CENTER">
+                            <Label text="Select Period:" styleClass="label"/>
+                            <ComboBox fx:id="periodComboBox" prefWidth="150">
+                                <items>
+                                    <FXCollections fx:factory="observableArrayList">
+                                        <String fx:value="This Month"/>
+                                        <String fx:value="Last 3 Months"/>
+                                        <String fx:value="Last 6 Months"/>
+                                        <String fx:value="This Year"/>
+                                        <String fx:value="Last Year"/>
+                                    </FXCollections>
+                                </items>
+                            </ComboBox>
+                            <Button text="Generate Report" onAction="#onGenerateConsumptionReport" styleClass="generate-button"/>
+                        </HBox>
+                        
+                        <LineChart fx:id="consumptionChart" title="Monthly Consumption Trends" 
+                                   styleClass="chart" prefHeight="400">
+                            <xAxis>
+                                <CategoryAxis label="Month"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Consumption (kWh)"/>
+                            </yAxis>
+                        </LineChart>
+                        
+                        <TableView fx:id="consumptionTable" prefHeight="200" styleClass="data-table">
+                            <columns>
+                                <TableColumn text="Customer ID" fx:id="customerIdColumn"/>
+                                <TableColumn text="Customer Name" fx:id="customerNameColumn"/>
+                                <TableColumn text="Consumption (kWh)" fx:id="consumptionColumn"/>
+                                <TableColumn text="Bill Amount" fx:id="billAmountColumn"/>
+                                <TableColumn text="Month" fx:id="monthColumn"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+                
+                <!-- Revenue Reports Tab -->
+                <Tab text="💰 Revenue Reports">
+                    <VBox spacing="20" styleClass="tab-content">
+                        <HBox spacing="15" alignment="CENTER">
+                            <Label text="Select Period:" styleClass="label"/>
+                            <ComboBox fx:id="revenuePeriodComboBox" prefWidth="150">
+                                <items>
+                                    <FXCollections fx:factory="observableArrayList">
+                                        <String fx:value="This Month"/>
+                                        <String fx:value="Last 3 Months"/>
+                                        <String fx:value="Last 6 Months"/>
+                                        <String fx:value="This Year"/>
+                                        <String fx:value="Last Year"/>
+                                    </FXCollections>
+                                </items>
+                            </ComboBox>
+                            <Button text="Generate Report" onAction="#onGenerateRevenueReport" styleClass="generate-button"/>
+                        </HBox>
+                        
+                        <BarChart fx:id="revenueChart" title="Monthly Revenue Trends" 
+                                  styleClass="chart" prefHeight="400">
+                            <xAxis>
+                                <CategoryAxis label="Month"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Revenue (₹)"/>
+                            </yAxis>
+                        </BarChart>
+                        
+                        <HBox spacing="20" alignment="CENTER">
+                            <VBox spacing="10" styleClass="stat-card">
+                                <Label text="Total Revenue" styleClass="stat-label"/>
+                                <Label fx:id="totalRevenueLabel" text="₹0" styleClass="stat-value"/>
+                            </VBox>
+                            <VBox spacing="10" styleClass="stat-card">
+                                <Label text="Average Monthly" styleClass="stat-label"/>
+                                <Label fx:id="avgMonthlyLabel" text="₹0" styleClass="stat-value"/>
+                            </VBox>
+                            <VBox spacing="10" styleClass="stat-card">
+                                <Label text="Growth Rate" styleClass="stat-label"/>
+                                <Label fx:id="growthRateLabel" text="0%" styleClass="stat-value"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </Tab>
+                
+                <!-- Customer Analytics Tab -->
+                <Tab text="👥 Customer Analytics">
+                    <VBox spacing="20" styleClass="tab-content">
+                        <HBox spacing="15" alignment="CENTER">
+                            <Label text="Customer ID:" styleClass="label"/>
+                            <TextField fx:id="customerIdField" promptText="Enter Customer ID" prefWidth="150"/>
+                            <Button text="View Customer" onAction="#onViewCustomerAnalytics" styleClass="generate-button"/>
+                            <Button text="View All" onAction="#onViewAllCustomers" styleClass="generate-button"/>
+                        </HBox>
+                        
+                        <PieChart fx:id="customerUsageChart" title="Customer Usage Distribution" 
+                                  styleClass="chart" prefHeight="300"/>
+                        
+                        <TableView fx:id="customerAnalyticsTable" prefHeight="250" styleClass="data-table">
+                            <columns>
+                                <TableColumn text="Customer ID" fx:id="analyticsCustomerIdColumn"/>
+                                <TableColumn text="Customer Name" fx:id="analyticsCustomerNameColumn"/>
+                                <TableColumn text="Total Usage (kWh)" fx:id="totalUsageColumn"/>
+                                <TableColumn text="Average Monthly" fx:id="avgMonthlyUsageColumn"/>
+                                <TableColumn text="Peak Usage Month" fx:id="peakUsageMonthColumn"/>
+                                <TableColumn text="Total Bills" fx:id="totalBillsColumn"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="📊 Smart Electricity Billing System - Reports Dashboard" styleClass="footer-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

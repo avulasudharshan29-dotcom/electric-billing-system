@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.UnifiedAdminPanelController" 
+            styleClass="unified-admin-panel"
+            stylesheets="@../styles/enhanced-ui.css">
+    
+    <!-- Header Section -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="⚡ Admin Panel" styleClass="main-title"/>
+                    <Label text="Voltoria - Management Dashboard" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🚪 Logout" onAction="#onLogout" styleClass="logout-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <VBox styleClass="main-content" spacing="40" alignment="CENTER">
+            
+            <!-- Welcome Section -->
+            <VBox styleClass="welcome-section" spacing="15" alignment="CENTER">
+                <Label text="👋 Welcome, Administrator!" styleClass="welcome-title"/>
+                <Label text="Manage your electric bill generation system efficiently" styleClass="welcome-subtitle"/>
+            </VBox>
+            
+            <!-- Feature Buttons Grid -->
+            <GridPane styleClass="feature-grid" hgap="30" vgap="30" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="250" maxWidth="300"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="250" maxWidth="300"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="250" maxWidth="300"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints vgrow="ALWAYS" minHeight="200"/>
+                </rowConstraints>
+                
+                <!-- Customer Management Card -->
+                <VBox styleClass="feature-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <VBox styleClass="card-content" spacing="20" alignment="CENTER">
+                        <Label text="👥" styleClass="card-icon"/>
+                        <Label text="Customer Management" styleClass="card-title"/>
+                        <Label text="Add, edit, and manage customer accounts and information" 
+                               styleClass="card-description" wrapText="true"/>
+                        <Button text="Open Customer Management" onAction="#onCustomerManagement" 
+                                styleClass="card-button"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- View Reports Card -->
+                <VBox styleClass="feature-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <VBox styleClass="card-content" spacing="20" alignment="CENTER">
+                        <Label text="📊" styleClass="card-icon"/>
+                        <Label text="View Reports" styleClass="card-title"/>
+                        <Label text="Generate and view consumption, billing, and analytics reports" 
+                               styleClass="card-description" wrapText="true"/>
+                        <Button text="Open Reports" onAction="#onViewReports" 
+                                styleClass="card-button"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- System Settings Card -->
+                <VBox styleClass="feature-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <VBox styleClass="card-content" spacing="20" alignment="CENTER">
+                        <Label text="⚙️" styleClass="card-icon"/>
+                        <Label text="System Settings" styleClass="card-title"/>
+                        <Label text="Configure system parameters, tariffs, and application settings" 
+                               styleClass="card-description" wrapText="true"/>
+                        <Button text="Open Settings" onAction="#onSystemSettings" 
+                                styleClass="card-button"/>
+                    </VBox>
+                </VBox>
+            </GridPane>
+            
+            <!-- Additional Features Row -->
+            <HBox styleClass="additional-features" spacing="30" alignment="CENTER">
+                <VBox styleClass="quick-action-card" spacing="15" alignment="CENTER">
+                    <Label text="📈" styleClass="action-icon"/>
+                    <Label text="Quick Actions" styleClass="action-title"/>
+                    <VBox styleClass="action-buttons" spacing="10">
+                        <Button text="📊 Enter Usage Data" onAction="#onEnterUsage" 
+                                styleClass="quick-action-button"/>
+                        <Button text="⚠️ Voltage Monitoring" onAction="#onVoltageMonitoring" 
+                                styleClass="quick-action-button"/>
+                    </VBox>
+                </VBox>
+                
+                <VBox styleClass="stats-card" spacing="15" alignment="CENTER">
+                    <Label text="📊" styleClass="action-icon"/>
+                    <Label text="System Status" styleClass="action-title"/>
+                    <VBox styleClass="stats-content" spacing="8">
+                        <HBox spacing="10" alignment="CENTER">
+                            <Label text="Customers:" styleClass="stat-label"/>
+                            <Label text="1,234" styleClass="stat-value"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER">
+                            <Label text="Bills Generated:" styleClass="stat-label"/>
+                            <Label text="5,678" styleClass="stat-value"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER">
+                            <Label text="System Status:" styleClass="stat-label"/>
+                            <Label text="🟢 Online" styleClass="stat-value"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+            
+        </VBox>
+    </center>
+    
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="⚡ Electric Bill Generator v2.0 | Admin Panel" styleClass="footer-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="System Status: Online ⚡" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

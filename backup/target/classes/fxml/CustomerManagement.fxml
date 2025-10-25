@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.CustomerManagementController">
+    
+    <top>
+        <VBox style="-fx-padding: 20; -fx-background-color: #f0f0f0;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="👥 Customer Management" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🔙 Back to Dashboard" onAction="#onBackToDashboard" 
+                        style="-fx-background-color: #2196f3; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox spacing="20" alignment="CENTER" style="-fx-padding: 30;">
+            <Label text="Customer Management Features" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            
+            <VBox spacing="15" alignment="CENTER">
+                <Button text="➕ Add Customer" onAction="#onAddCustomer" 
+                        style="-fx-background-color: #4caf50; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button text="✏️ Edit Customer" onAction="#onEditCustomer" 
+                        style="-fx-background-color: #ff9800; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button text="👁️ View Customers" onAction="#onViewCustomers" 
+                        style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-padding: 10 20;"/>
+                <Button text="🗑️ Delete Customer" onAction="#onDeleteCustomer" 
+                        style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-padding: 10 20;"/>
+            </VBox>
+        </VBox>
+    </center>
+    
+</BorderPane>

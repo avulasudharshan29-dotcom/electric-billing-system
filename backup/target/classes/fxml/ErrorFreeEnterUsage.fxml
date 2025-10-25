@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Error-Free Enter Usage Form with Modern UI -->
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.ErrorFreeEnterUsageController" 
+            styleClass="enter-usage-root" 
+            stylesheets="@../styles/error-free-admin.css">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header-container">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="📊 Enter Usage Data" styleClass="header-title"/>
+                    <Label text="Record monthly electricity consumption" styleClass="header-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🔙 Back to Dashboard" onAction="#onBack" styleClass="back-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <VBox styleClass="main-content" spacing="30">
+                
+                <!-- Form Section -->
+                <VBox styleClass="form-section" spacing="20">
+                    <Label text="📝 Usage Information" styleClass="section-title"/>
+                    
+                    <GridPane styleClass="form-grid" hgap="20" vgap="20">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150" halignment="RIGHT"/>
+                            <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints vgrow="NEVER" minHeight="40"/>
+                            <RowConstraints vgrow="NEVER" minHeight="40"/>
+                            <RowConstraints vgrow="NEVER" minHeight="40"/>
+                            <RowConstraints vgrow="NEVER" minHeight="40"/>
+                            <RowConstraints vgrow="NEVER" minHeight="100"/>
+                        </rowConstraints>
+                        
+                        <!-- Customer Selection -->
+                        <Label text="Customer:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+                        <ComboBox fx:id="customerCombo" promptText="Select customer..." 
+                                 GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-control"/>
+                        
+                        <!-- Month -->
+                        <Label text="Month:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+                        <TextField fx:id="monthField" promptText="Enter month (1-12)" 
+                                  GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-control"/>
+                        
+                        <!-- Year -->
+                        <Label text="Year:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="form-label"/>
+                        <TextField fx:id="yearField" promptText="Enter year" 
+                                  GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="form-control"/>
+                        
+                        <!-- Units Consumed -->
+                        <Label text="Units (kWh):" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="form-label"/>
+                        <TextField fx:id="unitsField" promptText="Enter units consumed" 
+                                  GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="form-control"/>
+                        
+                        <!-- Notes -->
+                        <Label text="Notes:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="form-label"/>
+                        <TextArea fx:id="notesArea" promptText="Enter any additional notes..." 
+                                 prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="4" styleClass="form-control"/>
+                        
+                    </GridPane>
+                </VBox>
+                
+                <!-- Action Buttons -->
+                <HBox styleClass="button-section" spacing="15" alignment="CENTER">
+                    <Button text="💾 Save Usage Data" onAction="#onSave" styleClass="primary-button"/>
+                    <Button text="🧹 Clear Form" onAction="#onClear" styleClass="secondary-button"/>
+                </HBox>
+                
+                <!-- Status Section -->
+                <VBox styleClass="status-section" spacing="10">
+                    <Label text="📊 Status" styleClass="section-title"/>
+                    <Label fx:id="statusLabel" text="Ready to enter usage data" styleClass="status-text"/>
+                </VBox>
+                
+                <!-- Help Section -->
+                <VBox styleClass="help-section" spacing="15">
+                    <Label text="ℹ️ Help &amp; Tips" styleClass="section-title"/>
+                    <VBox styleClass="help-content" spacing="8">
+                        <Label text="• Select a customer from the dropdown list" styleClass="help-item"/>
+                        <Label text="• Enter the billing month (1-12) and year" styleClass="help-item"/>
+                        <Label text="• Enter the units consumed in kWh" styleClass="help-item"/>
+                        <Label text="• Add any additional notes if needed" styleClass="help-item"/>
+                        <Label text="• Click 'Save Usage Data' to store the information" styleClass="help-item"/>
+                    </VBox>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="© 2024 Electric Bill Generator - Usage Data Entry" styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

@@ -1,0 +1,24 @@
+FXML ID Mapping for Voltage Monitoring (VoltageAlertsWindow.fxml)
+===============================================================
+
+FXML File: src/main/resources/fxml/VoltageAlertsWindow.fxml
+Controller: com.ebg.ui.VoltageAlertsController
+
+FXML Elements Found:
+- statusFilterComboBox (ComboBox) -> @FXML private ComboBox<String> statusFilterComboBox; ✓
+- customerIdField (TextField) -> @FXML private TextField customerIdField; ✓
+- alertsTable (TableView) -> @FXML private TableView<VoltageAlert> alertsTable; ✓
+- normalCountLabel (Label) -> @FXML private Label normalCountLabel; ✓
+- warningCountLabel (Label) -> @FXML private Label warningCountLabel; ✓
+- criticalCountLabel (Label) -> @FXML private Label criticalCountLabel; ✓
+- offlineCountLabel (Label) -> @FXML private Label offlineCountLabel; ✓
+- statusLabel (Label) -> @FXML private Label statusLabel; ✓
+
+Event Handlers Found:
+- onRefresh -> method exists ✓
+- onSettings -> method exists ✓
+- onClose -> method exists ✓
+- onFilter -> method exists ✓
+- onClearFilter -> method exists ✓
+
+ISSUE: All mappings appear correct. The "String is not a valid type" error at line 61 suggests the FXML is not being reloaded properly.

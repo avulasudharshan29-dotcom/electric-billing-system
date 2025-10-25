@@ -1,0 +1,29 @@
+FXML ID Mapping for Reports (ReportsWindow.fxml)
+===============================================
+
+FXML File: src/main/resources/fxml/ReportsWindow.fxml
+Controller: com.ebg.ui.ReportsController
+
+FXML Elements Found:
+- periodComboBox (ComboBox) -> @FXML private ComboBox<String> periodComboBox; ✓
+- revenuePeriodComboBox (ComboBox) -> @FXML private ComboBox<String> revenuePeriodComboBox; ✓
+- customerIdField (TextField) -> @FXML private TextField customerIdField; ✓
+- consumptionChart (LineChart) -> @FXML private LineChart<String, Number> consumptionChart; ✓
+- revenueChart (BarChart) -> @FXML private BarChart<String, Number> revenueChart; ✓
+- customerUsageChart (PieChart) -> @FXML private PieChart customerUsageChart; ✓
+- consumptionTable (TableView) -> @FXML private TableView<ConsumptionData> consumptionTable; ✓
+- customerAnalyticsTable (TableView) -> @FXML private TableView<CustomerAnalytics> customerAnalyticsTable; ✓
+- totalRevenueLabel (Label) -> @FXML private Label totalRevenueLabel; ✓
+- avgMonthlyLabel (Label) -> @FXML private Label avgMonthlyLabel; ✓
+- growthRateLabel (Label) -> @FXML private Label growthRateLabel; ✓
+- statusLabel (Label) -> @FXML private Label statusLabel; ✓
+
+Event Handlers Found:
+- onRefresh -> method exists ✓
+- onExport -> method exists ✓
+- onClose -> method exists ✓
+- onGenerateConsumptionReport -> method exists ✓
+- onGenerateRevenueReport -> method exists ✓
+- onGenerateCustomerAnalytics -> method exists ✓
+
+ISSUE: All mappings appear correct. The "String is not a valid type" error at line 39 suggests the FXML is not being reloaded properly.

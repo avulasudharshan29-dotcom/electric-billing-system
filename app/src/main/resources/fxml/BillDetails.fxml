@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ebg.ui.BillDetailsController">
+    <top>
+        <ToolBar>
+            <Label text="Bill Details" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button text="Back" onAction="#onBack" />
+        </ToolBar>
+    </top>
+    <center>
+        <GridPane hgap="10" vgap="8" padding="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="160" halignment="RIGHT"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <children>
+                <Label text="Customer ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="customerIdLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Billing Month:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="billingMonthLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Total kWh:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="totalKwhLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Subtotal (incl. fixed):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="subtotalLabel" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Tax (GST):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Label fx:id="taxLabel" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Total Amount:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <Label fx:id="totalLabel" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="CO2 (kg):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <Label fx:id="co2Label" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Button text="Export PDF" onAction="#onExportPdf" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                <Label fx:id="messageLabel" textFill="red" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+            </children>
+        </GridPane>
+    </center>
+</BorderPane>
+
+

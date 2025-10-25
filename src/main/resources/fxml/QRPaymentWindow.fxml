@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.QRPaymentController" 
+            styleClass="qr-payment-window"
+            stylesheets="@../styles/enhanced-ui.css">
+    
+    <!-- Header Section -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="💳 QR Code Payment" styleClass="main-title"/>
+                    <Label text="Scan QR code to complete your payment" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="❌ Close" onAction="#onClose" styleClass="close-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <VBox alignment="CENTER" spacing="30" styleClass="main-content">
+            
+            <!-- Payment Details Card -->
+            <VBox styleClass="payment-details-card" spacing="20" alignment="CENTER">
+                <Label text="📊 Payment Summary" styleClass="card-title"/>
+                
+                <HBox spacing="30" alignment="CENTER">
+                    <!-- Bill Details -->
+                    <VBox styleClass="bill-details" spacing="15" alignment="CENTER_LEFT">
+                        <Label text="Customer: Test Customer" styleClass="detail-label"/>
+                        <Label text="Customer ID: M001" styleClass="detail-label"/>
+                        <Label text="Bill Period: January 2025" styleClass="detail-label"/>
+                        <Label text="Usage: 150.5 kWh" styleClass="detail-label"/>
+                        <Label text="Due Date: 2025-02-15" styleClass="detail-label"/>
+                    </VBox>
+                    
+                    <!-- Amount Display -->
+                    <VBox styleClass="amount-display" spacing="10" alignment="CENTER">
+                        <Label text="Total Amount" styleClass="amount-label"/>
+                        <Label fx:id="totalAmountLabel" text="₹1,250.00" styleClass="amount-value"/>
+                        <Label text="Including all taxes" styleClass="amount-note"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+            
+            <!-- QR Code Section -->
+            <VBox styleClass="qr-section" spacing="20" alignment="CENTER">
+                <Label text="📱 Scan QR Code to Pay" styleClass="card-title"/>
+                
+                <HBox spacing="30" alignment="CENTER">
+                    <!-- QR Code Display -->
+                    <VBox styleClass="qr-code-container" spacing="15" alignment="CENTER">
+                        <VBox styleClass="qr-code-wrapper" alignment="CENTER" spacing="10">
+                            <ImageView fx:id="qrCodeImage" fitWidth="250" fitHeight="250" preserveRatio="true" styleClass="qr-code-image"/>
+                            <Label text="Scan with any UPI app" styleClass="qr-instruction"/>
+                        </VBox>
+                        <VBox styleClass="qr-details" spacing="8" alignment="CENTER">
+                            <Label fx:id="timerLabel" text="Valid for: 15:00" styleClass="qr-timer"/>
+                            <Label fx:id="upiIdLabel" text="UPI ID: electricbill@paytm" styleClass="upi-id"/>
+                            <Label fx:id="amountLabel" text="Amount: ₹1,250.00" styleClass="amount-display"/>
+                        </VBox>
+                    </VBox>
+                    
+                    <!-- Payment Methods -->
+                    <VBox styleClass="payment-methods" spacing="15" alignment="CENTER">
+                        <Label text="💳 Payment Methods" styleClass="section-title"/>
+                        
+                        <VBox styleClass="method-list" spacing="10">
+                            <HBox styleClass="method-item" spacing="10" alignment="CENTER_LEFT">
+                                <Label text="🏦" styleClass="method-icon"/>
+                                <Label text="UPI Payment" styleClass="method-name"/>
+                            </HBox>
+                            <HBox styleClass="method-item" spacing="10" alignment="CENTER_LEFT">
+                                <Label text="💳" styleClass="method-icon"/>
+                                <Label text="Credit/Debit Card" styleClass="method-name"/>
+                            </HBox>
+                            <HBox styleClass="method-item" spacing="10" alignment="CENTER_LEFT">
+                                <Label text="🏧" styleClass="method-icon"/>
+                                <Label text="Net Banking" styleClass="method-name"/>
+                            </HBox>
+                            <HBox styleClass="method-item" spacing="10" alignment="CENTER_LEFT">
+                                <Label text="📱" styleClass="method-icon"/>
+                                <Label text="Mobile Wallet" styleClass="method-name"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+            
+            <!-- Action Buttons -->
+            <HBox styleClass="action-buttons" spacing="20" alignment="CENTER">
+                <Button text="🔄 Generate New QR" onAction="#onGenerateQR" styleClass="action-button"/>
+                <Button text="📱 Copy UPI ID" onAction="#onCopyUPI" styleClass="action-button"/>
+                <Button text="✅ Payment Done" onAction="#onPaymentDone" styleClass="success-button"/>
+            </HBox>
+            
+            <!-- Payment Status -->
+            <VBox fx:id="paymentStatusContainer" styleClass="payment-status" spacing="10" alignment="CENTER" visible="false">
+                <Label fx:id="paymentStatusLabel" text="Payment Processing..." styleClass="status-text"/>
+                <ProgressBar fx:id="paymentProgressBar" styleClass="progress-bar"/>
+            </VBox>
+            
+        </VBox>
+    </center>
+    
+    <!-- Footer Section -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="Secure Payment Gateway - Electric Bill Generator" styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

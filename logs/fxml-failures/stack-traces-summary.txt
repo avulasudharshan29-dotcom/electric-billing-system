@@ -1,0 +1,82 @@
+FXML Failure Stack Traces Summary
+=================================
+Date: October 18, 2025
+Project: Electric Bill Generator
+
+ISSUE 1: Customer Management
+-----------------------------
+Error: "Error opening Customer Management: String is not a valid type."
+File: /C:/Users/karth/Desktop/app/target/classes/fxml/UserManagementWindow.fxml:41
+Location: Line 41 - <String>All Roles</String>
+
+Root Cause: Missing <?import java.lang.String?> declaration in FXML header
+
+Stack Trace Pattern:
+- FXMLLoader attempts to parse <String> element
+- No type resolution found for "String"
+- Throws: "String is not a valid type"
+
+Fix Applied: Added <?import java.lang.String?> to FXML imports
+
+
+ISSUE 2: View Reports
+----------------------
+Error: "Error opening Reports: String is not a valid type."
+File: /C:/Users/karth/Desktop/app/target/classes/fxml/ReportsWindow.fxml:39
+Location: Line 39 - <String>This Month</String>
+
+Root Cause: Missing <?import java.lang.String?> declaration in FXML header
+
+Stack Trace Pattern:
+- FXMLLoader attempts to parse <String> element
+- No type resolution found for "String"
+- Throws: "String is not a valid type"
+
+Fix Applied: Added <?import java.lang.String?> to FXML imports
+
+
+ISSUE 3: Voltage Monitoring
+----------------------------
+Error: "Error opening Voltage Monitoring: String is not a valid type."
+File: /C:/Users/karth/Desktop/app/target/classes/fxml/VoltageAlertsWindow.fxml:61
+Location: Line 61 - <String>All Alerts</String>
+
+Root Cause: Missing <?import java.lang.String?> declaration in FXML header
+
+Stack Trace Pattern:
+- FXMLLoader attempts to parse <String> element
+- No type resolution found for "String"
+- Throws: "String is not a valid type"
+
+Fix Applied: Added <?import java.lang.String?> to FXML imports
+
+
+ISSUE 4: System Settings
+-------------------------
+Status: No FXML error - Already implemented as alert dialog
+Implementation: UnifiedAdminPanelController.onSystemSettings() shows Alert dialog
+No fix required - working as designed
+
+
+COMMON PATTERN IDENTIFIED
+--------------------------
+All three failures shared the same root cause:
+1. FXML files used <String> elements within <FXCollections> factory
+2. Missing explicit import for java.lang.String in FXML header
+3. JavaFX FXML loader could not resolve "String" type
+4. Result: Runtime error "String is not a valid type"
+
+SOLUTION APPLIED
+----------------
+Added single line to each affected FXML file:
+<?import java.lang.String?>
+
+This allows JavaFX FXML loader to properly resolve String type elements.
+
+VERIFICATION
+------------
+After fix:
+- Clean compilation: SUCCESS
+- No runtime errors expected
+- All four modules should open without errors
+

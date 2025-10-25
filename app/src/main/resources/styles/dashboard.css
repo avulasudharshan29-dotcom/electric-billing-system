@@ -1,0 +1,316 @@
+/* ElectricFlow Dashboard - Original Modern Design */
+
+.root {
+    -fx-background-color: #0f1419;
+    -fx-font-family: "Segoe UI", "Roboto", "Arial", sans-serif;
+}
+
+/* Main Container */
+.main-container {
+    -fx-background-color: #0f1419;
+    -fx-padding: 0;
+}
+
+/* Top Bar - Electric Header */
+.top-bar {
+    -fx-background-color: #1a1f2e;
+    -fx-padding: 15 25;
+    -fx-border-color: rgba(0, 255, 150, 0.2);
+    -fx-border-width: 0 0 1px 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0, 0, 2);
+}
+
+.logo-icon {
+    -fx-font-size: 28px;
+    -fx-text-fill: #00ff96;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.8), 8, 0, 0, 2);
+}
+
+.app-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0, 0, 1);
+}
+
+.top-button {
+    -fx-background-color: rgba(0, 255, 150, 0.1);
+    -fx-background-radius: 8px;
+    -fx-text-fill: #00ff96;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-border-color: rgba(0, 255, 150, 0.3);
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.top-button:hover {
+    -fx-background-color: rgba(0, 255, 150, 0.2);
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.4), 8, 0, 0, 0);
+}
+
+.logout-button {
+    -fx-background-color: rgba(255, 107, 107, 0.1);
+    -fx-background-radius: 8px;
+    -fx-text-fill: #ff6b6b;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-border-color: rgba(255, 107, 107, 0.3);
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: rgba(255, 107, 107, 0.2);
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 107, 0.4), 8, 0, 0, 0);
+}
+
+/* Sidebar - Electric Navigation */
+.sidebar {
+    -fx-background-color: #1a1f2e;
+    -fx-padding: 20 0;
+    -fx-border-color: rgba(0, 255, 150, 0.1);
+    -fx-border-width: 0 1px 0 0;
+    -fx-min-width: 200;
+}
+
+.nav-menu {
+    -fx-spacing: 5;
+    -fx-padding: 0 15;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #a0a0a0;
+    -fx-font-size: 16px;
+    -fx-font-weight: 500;
+    -fx-padding: 15 20;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-radius: 10px;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(0, 255, 150, 0.1);
+    -fx-text-fill: #00ff96;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.2), 5, 0, 0, 0);
+}
+
+.nav-button.active {
+    -fx-background-color: rgba(0, 255, 150, 0.15);
+    -fx-text-fill: #00ff96;
+    -fx-border-color: rgba(0, 255, 150, 0.4);
+    -fx-border-width: 1px;
+}
+
+/* Main Content Area */
+.main-content {
+    -fx-background-color: #0f1419;
+    -fx-padding: 25;
+}
+
+.dashboard-content {
+    -fx-spacing: 25;
+}
+
+/* Welcome Section */
+.welcome-section {
+    -fx-background-color: rgba(0, 255, 150, 0.05);
+    -fx-background-radius: 15px;
+    -fx-padding: 25;
+    -fx-border-color: rgba(0, 255, 150, 0.2);
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+}
+
+.welcome-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0, 0, 1);
+}
+
+.welcome-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #a0a0a0;
+    -fx-font-style: italic;
+}
+
+/* Metrics Container */
+.metrics-container {
+    -fx-spacing: 20;
+}
+
+.metric-card {
+    -fx-background-color: #1a1f2e;
+    -fx-background-radius: 15px;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0, 0, 3);
+    -fx-border-color: rgba(0, 255, 150, 0.1);
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+    -fx-pref-width: 300;
+}
+
+.bill-card {
+    -fx-border-color: rgba(0, 255, 150, 0.3);
+}
+
+.carbon-card {
+    -fx-border-color: rgba(255, 193, 7, 0.3);
+}
+
+.forecast-card {
+    -fx-border-color: rgba(108, 117, 125, 0.3);
+}
+
+.card-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #a0a0a0;
+    -fx-font-weight: 500;
+}
+
+.card-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 3, 0, 0, 1);
+}
+
+.card-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+/* Charts */
+.mini-chart {
+    -fx-background-color: rgba(0, 255, 150, 0.05);
+    -fx-background-radius: 8px;
+    -fx-padding: 10;
+    -fx-pref-height: 80;
+}
+
+.main-chart {
+    -fx-background-color: #1a1f2e;
+    -fx-background-radius: 15px;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0, 0, 3);
+    -fx-border-color: rgba(0, 255, 150, 0.1);
+    -fx-border-width: 1px;
+    -fx-border-radius: 15px;
+}
+
+/* Progress Indicators */
+.carbon-progress {
+    -fx-progress-color: #ffc107;
+}
+
+.savings-progress {
+    -fx-progress-color: #00ff96;
+}
+
+/* Buttons */
+.card-button {
+    -fx-background-color: rgba(0, 255, 150, 0.1);
+    -fx-background-radius: 8px;
+    -fx-text-fill: #00ff96;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-border-color: rgba(0, 255, 150, 0.3);
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.card-button:hover {
+    -fx-background-color: rgba(0, 255, 150, 0.2);
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.4), 5, 0, 0, 0);
+}
+
+/* Alerts Section */
+.alerts-section {
+    -fx-spacing: 15;
+}
+
+.section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 3, 0, 0, 1);
+}
+
+.alert-box {
+    -fx-background-color: rgba(255, 193, 7, 0.1);
+    -fx-background-radius: 12px;
+    -fx-padding: 20;
+    -fx-border-color: rgba(255, 193, 7, 0.3);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.savings-box {
+    -fx-background-color: rgba(0, 255, 150, 0.1);
+    -fx-background-radius: 12px;
+    -fx-padding: 20;
+    -fx-border-color: rgba(0, 255, 150, 0.3);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.alert-icon {
+    -fx-font-size: 24px;
+    -fx-text-fill: #ffc107;
+}
+
+.alert-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.alert-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #cccccc;
+}
+
+.savings-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00ff96;
+}
+
+.savings-percentage {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+/* Achievement Box */
+.achievement-box {
+    -fx-background-color: rgba(0, 255, 150, 0.05);
+    -fx-background-radius: 12px;
+    -fx-padding: 20;
+    -fx-border-color: rgba(0, 255, 150, 0.2);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.trophy-icon {
+    -fx-font-size: 32px;
+    -fx-text-fill: #ffc107;
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.8), 8, 0, 0, 2);
+}
+
+.achievement-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #cccccc;
+    -fx-font-weight: 500;
+}

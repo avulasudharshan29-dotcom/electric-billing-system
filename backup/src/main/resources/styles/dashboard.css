@@ -1,0 +1,576 @@
+/* ElectricFlow Dashboard - Enhanced Modern Design with Professional UI/UX */
+
+.root {
+    -fx-background-color: linear-gradient(135deg, #0f1419 0%, #1a1f2e 50%, #0f1419 100%);
+    -fx-font-family: "Inter", "Segoe UI", "SF Pro Display", "Roboto", "Arial", sans-serif;
+    -fx-font-smoothing-type: gray;
+}
+
+/* Main Container */
+.main-container {
+    -fx-background-color: #0f1419;
+    -fx-padding: 0;
+}
+
+/* Top Bar - Enhanced Electric Header with Glass Morphism */
+.top-bar {
+    -fx-background-color: rgba(26, 31, 46, 0.95);
+    -fx-background-radius: 0 0 20px 20px;
+    -fx-padding: 20 30;
+    -fx-border-color: rgba(0, 255, 150, 0.3);
+    -fx-border-width: 0 0 2px 0;
+    -fx-border-radius: 0 0 20px 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 15, 0, 0, 3);
+    -fx-background-insets: 0, 0, 0, 0;
+}
+
+/* Enhanced Logo with Animated Glow Effect */
+.logo-icon {
+    -fx-font-size: 32px;
+    -fx-text-fill: #00ff96;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.9), 12, 0, 0, 3);
+    -fx-font-weight: bold;
+}
+
+/* Modern Typography for App Title */
+.app-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 8, 0, 0, 2);
+    -fx-letter-spacing: 0.5px;
+}
+
+/* Enhanced Top Buttons with Modern Glass Effect */
+.top-button {
+    -fx-background-color: rgba(0, 255, 150, 0.08);
+    -fx-background-radius: 12px;
+    -fx-text-fill: #00ff96;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 12 20;
+    -fx-border-color: rgba(0, 255, 150, 0.4);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.2), 5, 0, 0, 0);
+    -fx-transition: all 0.3s ease;
+}
+
+.top-button:hover {
+    -fx-background-color: rgba(0, 255, 150, 0.15);
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.6), 10, 0, 0, 2);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Enhanced Logout Button with Danger State Styling */
+.logout-button {
+    -fx-background-color: rgba(255, 107, 107, 0.08);
+    -fx-background-radius: 12px;
+    -fx-text-fill: #ff6b6b;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 12 20;
+    -fx-border-color: rgba(255, 107, 107, 0.4);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 107, 0.2), 5, 0, 0, 0);
+    -fx-transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+    -fx-background-color: rgba(255, 107, 107, 0.15);
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 107, 0.6), 10, 0, 0, 2);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Enhanced Sidebar with Modern Glass Navigation */
+.sidebar {
+    -fx-background-color: rgba(26, 31, 46, 0.9);
+    -fx-background-radius: 0 20px 20px 0;
+    -fx-padding: 25 0;
+    -fx-border-color: rgba(0, 255, 150, 0.2);
+    -fx-border-width: 0 2px 0 0;
+    -fx-border-radius: 0 20px 20px 0;
+    -fx-min-width: 220;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0, 0, 2);
+}
+
+/* Enhanced Navigation Menu with Better Spacing */
+.nav-menu {
+    -fx-spacing: 8;
+    -fx-padding: 0 20;
+}
+
+/* Modern Navigation Buttons with Smooth Animations */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15px;
+    -fx-text-fill: #a0a0a0;
+    -fx-font-size: 16px;
+    -fx-font-weight: 500;
+    -fx-padding: 18 25;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-radius: 15px;
+    -fx-transition: all 0.3s ease;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(0, 255, 150, 0.12);
+    -fx-text-fill: #00ff96;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.3), 8, 0, 0, 1);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.nav-button.active {
+    -fx-background-color: rgba(0, 255, 150, 0.18);
+    -fx-text-fill: #00ff96;
+    -fx-border-color: rgba(0, 255, 150, 0.5);
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.4), 10, 0, 0, 2);
+}
+
+/* Enhanced Main Content Area with Better Layout */
+.main-content {
+    -fx-background-color: transparent;
+    -fx-padding: 30;
+}
+
+/* Improved Dashboard Content Spacing */
+.dashboard-content {
+    -fx-spacing: 30;
+    -fx-padding: 0 10;
+}
+
+/* Enhanced Welcome Section with Glass Morphism */
+.welcome-section {
+    -fx-background-color: rgba(0, 255, 150, 0.08);
+    -fx-background-radius: 20px;
+    -fx-padding: 30;
+    -fx-border-color: rgba(0, 255, 150, 0.3);
+    -fx-border-width: 2px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.2), 15, 0, 0, 3);
+}
+
+/* Enhanced Voltage Monitoring Section with Modern Design */
+.voltage-section {
+    -fx-background-color: rgba(255, 193, 7, 0.08);
+    -fx-background-radius: 20px;
+    -fx-padding: 25;
+    -fx-border-color: rgba(255, 193, 7, 0.3);
+    -fx-border-width: 2px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.2), 15, 0, 0, 3);
+}
+
+/* Enhanced Voltage Box with Glass Effect */
+.voltage-box {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-background-radius: 15px;
+    -fx-padding: 20;
+    -fx-border-color: rgba(255, 193, 7, 0.4);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 15px;
+    -fx-min-width: 280px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.1), 8, 0, 0, 2);
+}
+
+/* Enhanced Voltage Info Box */
+.voltage-info-box {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 15px;
+    -fx-padding: 20;
+    -fx-border-color: rgba(255, 193, 7, 0.3);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 15px;
+    -fx-min-width: 220px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.1), 8, 0, 0, 2);
+}
+
+.voltage-icon {
+    -fx-font-size: 20px;
+}
+
+.voltage-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.voltage-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00ff96;
+}
+
+.voltage-status {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00ff96;
+}
+
+.voltage-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255, 255, 255, 0.8);
+}
+
+.voltage-info-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.voltage-range-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255, 255, 255, 0.8);
+    -fx-min-width: 60px;
+}
+
+.voltage-range-value {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+/* Enhanced Test Button with Modern Styling */
+.test-button {
+    -fx-background-color: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-background-radius: 12px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 53, 0.3), 8, 0, 0, 2);
+    -fx-transition: all 0.3s ease;
+}
+
+.test-button:hover {
+    -fx-background-color: linear-gradient(135deg, #ff8c5a 0%, #ffa726 100%);
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 53, 0.5), 12, 0, 0, 3);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* Enhanced Stop Button with Danger Styling */
+.stop-button {
+    -fx-background-color: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-background-radius: 12px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(220, 53, 69, 0.3), 8, 0, 0, 2);
+    -fx-transition: all 0.3s ease;
+}
+
+.stop-button:hover {
+    -fx-background-color: linear-gradient(135deg, #c82333 0%, #dc3545 100%);
+    -fx-effect: dropshadow(gaussian, rgba(220, 53, 69, 0.5), 12, 0, 0, 3);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.welcome-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 5, 0, 0, 1);
+}
+
+.welcome-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #a0a0a0;
+    -fx-font-style: italic;
+}
+
+/* Metrics Container */
+.metrics-container {
+    -fx-spacing: 20;
+}
+
+/* Enhanced Metric Cards with Modern Glass Effect */
+.metric-card {
+    -fx-background-color: rgba(26, 31, 46, 0.8);
+    -fx-background-radius: 20px;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 15, 0, 0, 4);
+    -fx-border-color: rgba(0, 255, 150, 0.2);
+    -fx-border-width: 2px;
+    -fx-border-radius: 20px;
+    -fx-pref-width: 320;
+    -fx-transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.3), 20, 0, 0, 6);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Enhanced Card Color Variants */
+.bill-card {
+    -fx-border-color: rgba(0, 255, 150, 0.4);
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.1), 10, 0, 0, 2);
+}
+
+.carbon-card {
+    -fx-border-color: rgba(255, 193, 7, 0.4);
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.1), 10, 0, 0, 2);
+}
+
+.forecast-card {
+    -fx-border-color: rgba(108, 117, 125, 0.4);
+    -fx-effect: dropshadow(gaussian, rgba(108, 117, 125, 0.1), 10, 0, 0, 2);
+}
+
+/* Enhanced Card Typography */
+.card-title {
+    -fx-font-size: 15px;
+    -fx-text-fill: #a0a0a0;
+    -fx-font-weight: 600;
+    -fx-letter-spacing: 0.5px;
+}
+
+.card-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 5, 0, 0, 2);
+    -fx-letter-spacing: 0.5px;
+}
+
+.card-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #888888;
+    -fx-font-weight: 500;
+}
+
+/* Enhanced Charts with Modern Styling */
+.mini-chart {
+    -fx-background-color: rgba(0, 255, 150, 0.08);
+    -fx-background-radius: 12px;
+    -fx-padding: 15;
+    -fx-pref-height: 90;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.1), 8, 0, 0, 2);
+}
+
+/* Enhanced Main Chart with Glass Effect */
+.main-chart {
+    -fx-background-color: rgba(26, 31, 46, 0.8);
+    -fx-background-radius: 20px;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 15, 0, 0, 4);
+    -fx-border-color: rgba(0, 255, 150, 0.2);
+    -fx-border-width: 2px;
+    -fx-border-radius: 20px;
+}
+
+/* Enhanced Progress Indicators with Modern Styling */
+.carbon-progress {
+    -fx-progress-color: linear-gradient(90deg, #ffc107 0%, #ffeb3b 100%);
+    -fx-background-color: rgba(255, 193, 7, 0.1);
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.3), 5, 0, 0, 1);
+}
+
+.savings-progress {
+    -fx-progress-color: linear-gradient(90deg, #00ff96 0%, #4caf50 100%);
+    -fx-background-color: rgba(0, 255, 150, 0.1);
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.3), 5, 0, 0, 1);
+}
+
+/* Enhanced Card Buttons with Modern Styling */
+.card-button {
+    -fx-background-color: rgba(0, 255, 150, 0.12);
+    -fx-background-radius: 12px;
+    -fx-text-fill: #00ff96;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 12 20;
+    -fx-border-color: rgba(0, 255, 150, 0.4);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.2), 5, 0, 0, 1);
+    -fx-transition: all 0.3s ease;
+}
+
+.card-button:hover {
+    -fx-background-color: rgba(0, 255, 150, 0.2);
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.5), 8, 0, 0, 2);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+/* Enhanced Alerts Section with Better Spacing */
+.alerts-section {
+    -fx-spacing: 20;
+}
+
+/* Enhanced Section Titles with Modern Typography */
+.section-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 5, 0, 0, 2);
+    -fx-letter-spacing: 0.5px;
+}
+
+/* Enhanced Alert Boxes with Glass Effect */
+.alert-box {
+    -fx-background-color: rgba(255, 193, 7, 0.12);
+    -fx-background-radius: 18px;
+    -fx-padding: 25;
+    -fx-border-color: rgba(255, 193, 7, 0.4);
+    -fx-border-width: 2px;
+    -fx-border-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.2), 10, 0, 0, 3);
+}
+
+.savings-box {
+    -fx-background-color: rgba(0, 255, 150, 0.12);
+    -fx-background-radius: 18px;
+    -fx-padding: 25;
+    -fx-border-color: rgba(0, 255, 150, 0.4);
+    -fx-border-width: 2px;
+    -fx-border-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.2), 10, 0, 0, 3);
+}
+
+.alert-icon {
+    -fx-font-size: 24px;
+    -fx-text-fill: #ffc107;
+}
+
+.alert-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.alert-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #cccccc;
+}
+
+.savings-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #00ff96;
+}
+
+.savings-percentage {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+/* Achievement Box */
+.achievement-box {
+    -fx-background-color: rgba(0, 255, 150, 0.05);
+    -fx-background-radius: 12px;
+    -fx-padding: 20;
+    -fx-border-color: rgba(0, 255, 150, 0.2);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.trophy-icon {
+    -fx-font-size: 32px;
+    -fx-text-fill: #ffc107;
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.8), 8, 0, 0, 2);
+}
+
+.achievement-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #cccccc;
+    -fx-font-weight: 500;
+}
+
+/* Additional Modern Enhancements */
+
+/* Smooth Transitions for All Interactive Elements */
+.button, .nav-button, .card-button, .top-button, .logout-button, .test-button, .stop-button {
+    -fx-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced Focus States */
+.button:focused, .nav-button:focused, .card-button:focused {
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.6), 12, 0, 0, 3);
+}
+
+/* Modern Scrollbar Styling */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(0, 255, 150, 0.6);
+    -fx-background-radius: 10px;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: rgba(0, 255, 150, 0.8);
+}
+
+/* Enhanced Tooltip Styling */
+.tooltip {
+    -fx-background-color: rgba(26, 31, 46, 0.95);
+    -fx-background-radius: 8px;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-padding: 8 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 8, 0, 0, 2);
+}
+
+/* Modern Loading States */
+.loading {
+    -fx-background-color: rgba(0, 255, 150, 0.1);
+    -fx-background-radius: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.3), 10, 0, 0, 2);
+}
+
+/* Enhanced Status Indicators */
+.status-normal {
+    -fx-text-fill: #00ff96;
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 150, 0.5), 3, 0, 0, 1);
+}
+
+.status-warning {
+    -fx-text-fill: #ffc107;
+    -fx-effect: dropshadow(gaussian, rgba(255, 193, 7, 0.5), 3, 0, 0, 1);
+}
+
+.status-danger {
+    -fx-text-fill: #ff6b6b;
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 107, 0.5), 3, 0, 0, 1);
+}
+
+/* Responsive Design Helpers */
+@media (max-width: 768px) {
+    .metric-card {
+        -fx-pref-width: 280;
+        -fx-padding: 20;
+    }
+    
+    .voltage-box, .voltage-info-box {
+        -fx-min-width: 200;
+    }
+}

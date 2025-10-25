@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ebg.ui.AdminPanelController">
+    <top>
+        <ToolBar>
+            <Label text="Admin Panel" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button text="Back to Dashboard" onAction="#onBackToDashboard" style="-fx-background-color: #2196f3; -fx-text-fill: white;"/>
+        </ToolBar>
+    </top>
+    <center>
+        <TabPane>
+            <tabs>
+                <Tab text="Tariff Management">
+                    <VBox spacing="15" alignment="CENTER" prefWidth="800">
+                        <Label text="Manage Tariff Plans" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <HBox spacing="15" alignment="CENTER">
+                            <Button text="Add New Tariff" onAction="#onAddTariff" style="-fx-background-color: #4caf50; -fx-text-fill: white;"/>
+                            <Button text="Edit Tariff" onAction="#onEditTariff" style="-fx-background-color: #ff9800; -fx-text-fill: white;"/>
+                            <Button text="Delete Tariff" onAction="#onDeleteTariff" style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+                        </HBox>
+                        <TableView fx:id="tariffTable" prefHeight="300">
+                            <columns>
+                                <TableColumn text="Tariff ID" fx:id="tariffIdColumn"/>
+                                <TableColumn text="Name" fx:id="tariffNameColumn"/>
+                                <TableColumn text="Rate (per kWh)" fx:id="tariffRateColumn"/>
+                                <TableColumn text="Actions" fx:id="tariffActionsColumn"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+                <Tab text="Customer Management">
+                    <VBox spacing="15" alignment="CENTER" prefWidth="800">
+                        <Label text="Manage Customers" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <HBox spacing="15" alignment="CENTER">
+                            <Button text="Add Customer" onAction="#onAddCustomer" style="-fx-background-color: #4caf50; -fx-text-fill: white;"/>
+                            <Button text="Edit Customer" onAction="#onEditCustomer" style="-fx-background-color: #ff9800; -fx-text-fill: white;"/>
+                            <Button text="View Customer" onAction="#onViewCustomer" style="-fx-background-color: #2196f3; -fx-text-fill: white;"/>
+                        </HBox>
+                        <TableView fx:id="customerTable" prefHeight="300">
+                            <columns>
+                                <TableColumn text="Customer ID" fx:id="customerIdColumn"/>
+                                <TableColumn text="Name" fx:id="customerNameColumn"/>
+                                <TableColumn text="Email" fx:id="customerEmailColumn"/>
+                                <TableColumn text="Tariff" fx:id="customerTariffColumn"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+                <Tab text="System Settings">
+                    <VBox spacing="15" alignment="CENTER" prefWidth="800">
+                        <Label text="System Configuration" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <VBox spacing="10" alignment="CENTER">
+                            <Button text="Configure Billing Cycle" onAction="#onConfigureBilling" style="-fx-background-color: #9c27b0; -fx-text-fill: white;"/>
+                            <Button text="Set Default Rates" onAction="#onSetDefaultRates" style="-fx-background-color: #607d8b; -fx-text-fill: white;"/>
+                            <Button text="Database Settings" onAction="#onDatabaseSettings" style="-fx-background-color: #795548; -fx-text-fill: white;"/>
+                            <Button text="Backup Data" onAction="#onBackupData" style="-fx-background-color: #ff5722; -fx-text-fill: white;"/>
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

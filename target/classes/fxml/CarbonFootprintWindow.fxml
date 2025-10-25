@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ebg.ui.CarbonFootprintController"
+            styleClass="carbon-footprint-window"
+            stylesheets="@../styles/enhanced-ui.css">
+
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="🌱 Carbon Footprint Analysis" styleClass="main-title"/>
+                    <Label text="Track your environmental impact and sustainability goals" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="↩️ Back to Dashboard" onAction="#onBackToDashboard" styleClass="logout-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane styleClass="main-scroll-pane">
+            <VBox styleClass="main-content" spacing="30" alignment="TOP_CENTER">
+                
+                <!-- Environmental Impact Summary -->
+                <HBox styleClass="impact-cards-container" spacing="20" alignment="CENTER">
+                    <VBox styleClass="impact-card primary" alignment="CENTER" spacing="10">
+                        <Label text="🌍 Total CO₂ Emissions" styleClass="card-title"/>
+                        <Label fx:id="totalEmissionsLabel" text="180 kg" styleClass="impact-value primary"/>
+                        <Label text="This Month" styleClass="impact-label"/>
+                    </VBox>
+                    <VBox styleClass="impact-card secondary" alignment="CENTER" spacing="10">
+                        <Label text="🌳 Trees Equivalent" styleClass="card-title"/>
+                        <Label fx:id="treesEquivalentLabel" text="0.8 trees" styleClass="impact-value secondary"/>
+                        <Label text="Need to plant" styleClass="impact-label"/>
+                    </VBox>
+                    <VBox styleClass="impact-card success" alignment="CENTER" spacing="10">
+                        <Label text="⚡ Renewable Energy" styleClass="card-title"/>
+                        <Label fx:id="renewableEnergyLabel" text="60%" styleClass="impact-value success"/>
+                        <Label text="Clean energy usage" styleClass="impact-label"/>
+                    </VBox>
+                    <VBox styleClass="impact-card warning" alignment="CENTER" spacing="10">
+                        <Label text="📊 Green Score" styleClass="card-title"/>
+                        <Label fx:id="greenScoreLabel" text="7.5/10" styleClass="impact-value warning"/>
+                        <Label text="Sustainability rating" styleClass="impact-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Carbon Footprint Chart -->
+                <VBox styleClass="chart-card" spacing="20" alignment="CENTER">
+                    <HBox alignment="CENTER_LEFT" spacing="20">
+                        <Label text="📈 12-Month Carbon Footprint Trend" styleClass="card-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="timeframeComboBox" styleClass="carbon-combo">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="6 Months"/>
+                                    <String fx:value="12 Months"/>
+                                    <String fx:value="2 Years"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                    
+                    <LineChart fx:id="carbonChart" styleClass="carbon-chart">
+                        <xAxis>
+                            <CategoryAxis fx:id="monthAxis" label="Month"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="emissionsAxis" label="CO₂ Emissions (kg)"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+
+                <!-- Environmental Impact Breakdown -->
+                <VBox styleClass="breakdown-card" spacing="20" alignment="TOP_LEFT">
+                    <Label text="🔍 Environmental Impact Breakdown" styleClass="card-title"/>
+                    <HBox spacing="30" alignment="TOP_LEFT">
+                        <VBox spacing="15">
+                            <Label text="Energy Sources:" styleClass="breakdown-title"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="🌞 Solar:" styleClass="breakdown-label"/>
+                                <Label fx:id="solarLabel" text="40%" styleClass="breakdown-value"/>
+                                <ProgressBar fx:id="solarProgress" prefWidth="100" progress="0.4" styleClass="progress-bar"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="💨 Wind:" styleClass="breakdown-label"/>
+                                <Label fx:id="windLabel" text="20%" styleClass="breakdown-value"/>
+                                <ProgressBar fx:id="windProgress" prefWidth="100" progress="0.2" styleClass="progress-bar"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="⚡ Grid (Clean):" styleClass="breakdown-label"/>
+                                <Label fx:id="gridCleanLabel" text="25%" styleClass="breakdown-value"/>
+                                <ProgressBar fx:id="gridCleanProgress" prefWidth="100" progress="0.25" styleClass="progress-bar"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="🔥 Fossil Fuels:" styleClass="breakdown-label"/>
+                                <Label fx:id="fossilLabel" text="15%" styleClass="breakdown-value"/>
+                                <ProgressBar fx:id="fossilProgress" prefWidth="100" progress="0.15" styleClass="progress-bar"/>
+                            </HBox>
+                        </VBox>
+                        <VBox spacing="15">
+                            <Label text="Usage Categories:" styleClass="breakdown-title"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="🏠 Home:" styleClass="breakdown-label"/>
+                                <Label fx:id="homeLabel" text="65%" styleClass="breakdown-value"/>
+                                <ProgressBar fx:id="homeProgress" prefWidth="100" progress="0.65" styleClass="progress-bar"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="🚗 Transport:" styleClass="breakdown-label"/>
+                                <Label fx:id="transportLabel" text="20%" styleClass="breakdown-value"/>
+                                <ProgressBar fx:id="transportProgress" prefWidth="100" progress="0.2" styleClass="progress-bar"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="🛒 Consumption:" styleClass="breakdown-label"/>
+                                <Label fx:id="consumptionLabel" text="15%" styleClass="breakdown-value"/>
+                                <ProgressBar fx:id="consumptionProgress" prefWidth="100" progress="0.15" styleClass="progress-bar"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Sustainability Goals -->
+                <VBox styleClass="goals-card" spacing="20" alignment="TOP_LEFT">
+                    <Label text="🎯 Sustainability Goals &amp; Progress" styleClass="card-title"/>
+                    <VBox spacing="15">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="🌱" styleClass="goal-icon"/>
+                            <VBox spacing="5">
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label text="Reduce CO₂ by 20%" styleClass="goal-title"/>
+                                    <Label fx:id="reduceGoalLabel" text="Progress: 15/20%" styleClass="goal-progress"/>
+                                </HBox>
+                                <ProgressBar fx:id="reduceGoalProgress" prefWidth="300" progress="0.75" styleClass="goal-progress-bar"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="⚡" styleClass="goal-icon"/>
+                            <VBox spacing="5">
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label text="Increase Renewable Energy to 80%" styleClass="goal-title"/>
+                                    <Label fx:id="renewableGoalLabel" text="Progress: 60/80%" styleClass="goal-progress"/>
+                                </HBox>
+                                <ProgressBar fx:id="renewableGoalProgress" prefWidth="300" progress="0.75" styleClass="goal-progress-bar"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="💡" styleClass="goal-icon"/>
+                            <VBox spacing="5">
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label text="Achieve Net Zero by 2030" styleClass="goal-title"/>
+                                    <Label fx:id="netZeroGoalLabel" text="Progress: 25/100%" styleClass="goal-progress"/>
+                                </HBox>
+                                <ProgressBar fx:id="netZeroGoalProgress" prefWidth="300" progress="0.25" styleClass="goal-progress-bar"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Environmental Tips -->
+                <VBox styleClass="tips-card" spacing="20" alignment="TOP_LEFT">
+                    <Label text="💡 Tips to Reduce Your Carbon Footprint" styleClass="card-title"/>
+                    <VBox spacing="15">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="🌡️" styleClass="tip-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Optimize Temperature Settings" styleClass="tip-title"/>
+                                <Label text="Set AC to 24°C and heating to 20°C to reduce energy consumption by 15%" styleClass="tip-desc"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="💡" styleClass="tip-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Switch to LED Lighting" styleClass="tip-title"/>
+                                <Label text="Replace incandescent bulbs with LEDs to save 80% energy and reduce CO₂ emissions" styleClass="tip-desc"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="🔌" styleClass="tip-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Unplug Unused Devices" styleClass="tip-title"/>
+                                <Label text="Eliminate phantom loads by unplugging devices when not in use" styleClass="tip-desc"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="🌞" styleClass="tip-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Consider Solar Panels" styleClass="tip-title"/>
+                                <Label text="Install solar panels to generate clean energy and reduce grid dependency" styleClass="tip-desc"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="♻️" styleClass="tip-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Reduce, Reuse, Recycle" styleClass="tip-title"/>
+                                <Label text="Minimize waste and choose sustainable products to reduce environmental impact" styleClass="tip-desc"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Environmental Impact Calculator -->
+                <VBox styleClass="calculator-card" spacing="20" alignment="TOP_LEFT">
+                    <Label text="🧮 Environmental Impact Calculator" styleClass="card-title"/>
+                    <HBox spacing="30" alignment="TOP_LEFT">
+                        <VBox spacing="15">
+                            <Label text="Calculate Your Impact:" styleClass="calculator-title"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Monthly Usage (kWh):" styleClass="calculator-label"/>
+                                <TextField fx:id="usageInput" prefWidth="100" promptText="150"/>
+                                <Button text="Calculate" onAction="#onCalculateImpact" styleClass="calculator-button"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Energy Source:" styleClass="calculator-label"/>
+                                <ComboBox fx:id="energySourceCombo" prefWidth="150">
+                                    <items>
+                                        <FXCollections fx:factory="observableArrayList">
+                                            <String fx:value="Mixed Grid"/>
+                                            <String fx:value="100% Renewable"/>
+                                            <String fx:value="Solar + Grid"/>
+                                            <String fx:value="Wind + Grid"/>
+                                        </FXCollections>
+                                    </items>
+                                </ComboBox>
+                            </HBox>
+                        </VBox>
+                        <VBox spacing="15">
+                            <Label text="Results:" styleClass="calculator-title"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="CO₂ Emissions:" styleClass="calculator-label"/>
+                                <Label fx:id="calculatedEmissionsLabel" text="0 kg" styleClass="calculator-result"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Trees to Plant:" styleClass="calculator-label"/>
+                                <Label fx:id="calculatedTreesLabel" text="0 trees" styleClass="calculator-result"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Environmental Score:" styleClass="calculator-label"/>
+                                <Label fx:id="calculatedScoreLabel" text="0/10" styleClass="calculator-result"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Action Buttons -->
+                <HBox styleClass="action-buttons" spacing="20" alignment="CENTER">
+                    <Button text="🔄 Refresh Data" onAction="#onRefreshData" styleClass="action-button"/>
+                    <Button text="📊 Detailed Report" onAction="#onViewDetailedReport" styleClass="action-button"/>
+                    <Button text="🎯 Set Goals" onAction="#onSetGoals" styleClass="action-button"/>
+                    <Button text="📱 Share Progress" onAction="#onShareProgress" styleClass="action-button"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="footer-section" alignment="CENTER_RIGHT">
+            <Label text="© 2025 Electric Bill Generator. All rights reserved." styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>

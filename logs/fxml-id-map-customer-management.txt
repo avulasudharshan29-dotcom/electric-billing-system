@@ -1,0 +1,32 @@
+FXML ID Mapping for Customer Management (UserManagementWindow.fxml)
+===============================================================
+
+FXML File: src/main/resources/fxml/UserManagementWindow.fxml
+Controller: com.ebg.ui.UserManagementController
+
+FXML Elements Found:
+- searchField (TextField) -> @FXML private TextField searchField; ✓
+- roleFilterComboBox (ComboBox) -> @FXML private ComboBox<String> roleFilterComboBox; ✓
+- usersTable (TableView) -> @FXML private TableView<UserData> usersTable; ✓
+- statusLabel (Label) -> @FXML private Label statusLabel; ✓
+- userIdColumn (TableColumn) -> @FXML private TableColumn<UserData, String> userIdColumn; ✓
+- usernameColumn (TableColumn) -> @FXML private TableColumn<UserData, String> usernameColumn; ✓
+- emailColumn (TableColumn) -> @FXML private TableColumn<UserData, String> emailColumn; ✓
+- roleColumn (TableColumn) -> @FXML private TableColumn<UserData, String> roleColumn; ✓
+- statusColumn (TableColumn) -> @FXML private TableColumn<UserData, String> statusColumn; ✓
+- lastLoginColumn (TableColumn) -> @FXML private TableColumn<UserData, String> lastLoginColumn; ✓
+- actionsColumn (TableColumn) -> @FXML private TableColumn<UserData, String> actionsColumn; ✓
+
+Event Handlers Found:
+- onSearch -> method exists ✓
+- onClearSearch -> method exists ✓
+- onFilter -> method exists ✓
+- onClearFilter -> method exists ✓
+- onAddUser -> method exists ✓
+- onEditUser -> method exists ✓
+- onDeleteUser -> method exists ✓
+- onRefresh -> method exists ✓
+- onExport -> method exists ✓
+- onClose -> method exists ✓
+
+ISSUE: All mappings appear correct. The "String is not a valid type" error at line 41 suggests the FXML is not being reloaded properly.

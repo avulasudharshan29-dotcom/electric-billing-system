@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ebg.ui.EnergyForecastController"
+            styleClass="energy-forecast-window"
+            stylesheets="@../styles/enhanced-ui.css">
+
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="🔮 Energy Forecast" styleClass="main-title"/>
+                    <Label text="Predict your future energy consumption and costs" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="↩️ Back to Dashboard" onAction="#onBackToDashboard" styleClass="logout-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane styleClass="main-scroll-pane">
+            <VBox styleClass="main-content" spacing="30" alignment="TOP_CENTER">
+                
+                <!-- Forecast Summary Cards -->
+                <HBox styleClass="forecast-cards-container" spacing="20" alignment="CENTER">
+                    <VBox styleClass="forecast-card" alignment="CENTER" spacing="10">
+                        <Label text="📊 This Month" styleClass="card-title"/>
+                        <Label fx:id="thisMonthConsumptionLabel" text="150 kWh" styleClass="forecast-value"/>
+                        <Label text="Predicted" styleClass="forecast-label"/>
+                    </VBox>
+                    <VBox styleClass="forecast-card" alignment="CENTER" spacing="10">
+                        <Label text="📈 Next Month" styleClass="card-title"/>
+                        <Label fx:id="nextMonthConsumptionLabel" text="165 kWh" styleClass="forecast-value"/>
+                        <Label text="+10% increase" styleClass="forecast-label"/>
+                    </VBox>
+                    <VBox styleClass="forecast-card" alignment="CENTER" spacing="10">
+                        <Label text="💰 Estimated Cost" styleClass="card-title"/>
+                        <Label fx:id="estimatedCostLabel" text="₹1,250" styleClass="forecast-value"/>
+                        <Label text="Next month" styleClass="forecast-label"/>
+                    </VBox>
+                    <VBox styleClass="forecast-card" alignment="CENTER" spacing="10">
+                        <Label text="🌱 Carbon Impact" styleClass="card-title"/>
+                        <Label fx:id="carbonImpactLabel" text="85 kg CO₂" styleClass="forecast-value"/>
+                        <Label text="Environmental" styleClass="forecast-label"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Forecast Chart -->
+                <VBox styleClass="chart-card" spacing="20" alignment="CENTER">
+                    <HBox alignment="CENTER_LEFT" spacing="20">
+                        <Label text="📈 6-Month Energy Forecast" styleClass="card-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="forecastPeriodComboBox" styleClass="forecast-combo">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="3 Months"/>
+                                    <String fx:value="6 Months"/>
+                                    <String fx:value="1 Year"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                    
+                    <LineChart fx:id="forecastChart" styleClass="forecast-chart">
+                        <xAxis>
+                            <CategoryAxis fx:id="monthAxis" label="Month"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="consumptionAxis" label="Consumption (kWh)"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+
+                <!-- Weather Impact Analysis -->
+                <VBox styleClass="weather-card" spacing="20" alignment="TOP_LEFT">
+                    <Label text="🌤️ Weather Impact Analysis" styleClass="card-title"/>
+                    <HBox spacing="30" alignment="CENTER_LEFT">
+                        <VBox spacing="15">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Current Temperature:" styleClass="weather-label"/>
+                                <Label fx:id="currentTempLabel" text="28°C" styleClass="weather-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Humidity Level:" styleClass="weather-label"/>
+                                <Label fx:id="humidityLabel" text="65%" styleClass="weather-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Seasonal Factor:" styleClass="weather-label"/>
+                                <Label fx:id="seasonalFactorLabel" text="Summer (+15%)" styleClass="weather-value"/>
+                            </HBox>
+                        </VBox>
+                        <VBox spacing="15">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="AC Usage Impact:" styleClass="weather-label"/>
+                                <Label fx:id="acImpactLabel" text="High" styleClass="weather-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Heating Needs:" styleClass="weather-label"/>
+                                <Label fx:id="heatingNeedsLabel" text="Low" styleClass="weather-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Energy Efficiency:" styleClass="weather-label"/>
+                                <Label fx:id="efficiencyLabel" text="Good" styleClass="weather-value"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Cost Breakdown -->
+                <VBox styleClass="cost-breakdown-card" spacing="20" alignment="TOP_LEFT">
+                    <Label text="💸 Detailed Cost Breakdown" styleClass="card-title"/>
+                    <HBox spacing="30" alignment="TOP_LEFT">
+                        <VBox spacing="15">
+                            <Label text="Next Month Predictions:" styleClass="breakdown-title"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Base Consumption:" styleClass="breakdown-label"/>
+                                <Label fx:id="baseConsumptionLabel" text="120 kWh" styleClass="breakdown-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="AC/Heating:" styleClass="breakdown-label"/>
+                                <Label fx:id="acHeatingLabel" text="45 kWh" styleClass="breakdown-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Appliances:" styleClass="breakdown-label"/>
+                                <Label fx:id="appliancesLabel" text="35 kWh" styleClass="breakdown-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Lighting:" styleClass="breakdown-label"/>
+                                <Label fx:id="lightingLabel" text="25 kWh" styleClass="breakdown-value"/>
+                            </HBox>
+                        </VBox>
+                        <VBox spacing="15">
+                            <Label text="Cost Analysis:" styleClass="breakdown-title"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Energy Charges:" styleClass="breakdown-label"/>
+                                <Label fx:id="energyChargesLabel" text="₹1,100" styleClass="breakdown-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Taxes &amp; Fees:" styleClass="breakdown-label"/>
+                                <Label fx:id="taxesFeesLabel" text="₹150" styleClass="breakdown-value"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Total Estimated:" styleClass="breakdown-label"/>
+                                <Label fx:id="totalEstimatedLabel" text="₹1,250" styleClass="breakdown-value-total"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Recommendations -->
+                <VBox styleClass="recommendations-card" spacing="20" alignment="TOP_LEFT">
+                    <Label text="💡 Energy Saving Recommendations" styleClass="card-title"/>
+                    <VBox spacing="15">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="🌡️" styleClass="recommendation-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Optimize AC Temperature" styleClass="recommendation-title"/>
+                                <Label text="Set AC to 24°C instead of 20°C to save 15% energy" styleClass="recommendation-desc"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="💡" styleClass="recommendation-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Switch to LED Bulbs" styleClass="recommendation-title"/>
+                                <Label text="Replace incandescent bulbs to reduce lighting costs by 80%" styleClass="recommendation-desc"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="⏰" styleClass="recommendation-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Use Time-of-Use Tariffs" styleClass="recommendation-title"/>
+                                <Label text="Run heavy appliances during off-peak hours to save 20%" styleClass="recommendation-desc"/>
+                            </VBox>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Label text="🔌" styleClass="recommendation-icon"/>
+                            <VBox spacing="5">
+                                <Label text="Unplug Unused Devices" styleClass="recommendation-title"/>
+                                <Label text="Eliminate phantom loads to save 5-10% on your bill" styleClass="recommendation-desc"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Action Buttons -->
+                <HBox styleClass="action-buttons" spacing="20" alignment="CENTER">
+                    <Button text="🔄 Refresh Forecast" onAction="#onRefreshForecast" styleClass="action-button"/>
+                    <Button text="📊 View Detailed Report" onAction="#onViewDetailedReport" styleClass="action-button"/>
+                    <Button text="⚙️ Set Alerts" onAction="#onSetAlerts" styleClass="action-button"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="footer-section" alignment="CENTER_RIGHT">
+            <Label text="© 2025 Electric Bill Generator. All rights reserved." styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>

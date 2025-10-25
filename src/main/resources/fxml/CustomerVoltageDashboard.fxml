@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.ebg.ui.CustomerVoltageDashboardController" 
+            styleClass="customer-voltage-dashboard"
+            stylesheets="@../styles/enhanced-ui.css">
+    
+    <!-- Header Section -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="⚡ Your Voltage Dashboard" styleClass="main-title"/>
+                    <Label text="Personalized voltage monitoring and usage insights" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🔄 Refresh" onAction="#onRefresh" styleClass="refresh-button"/>
+                <Button text="❌ Close" onAction="#onClose" styleClass="close-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="main-scroll-pane">
+            <VBox alignment="TOP_CENTER" spacing="30" styleClass="main-content">
+                
+                <!-- Current Status Card -->
+                <VBox styleClass="status-card" spacing="20" alignment="CENTER">
+                    <Label text="📊 Current Voltage Status" styleClass="card-title"/>
+                    
+                    <HBox spacing="30" alignment="CENTER">
+                        <!-- Voltage Value -->
+                        <VBox styleClass="voltage-display" spacing="10" alignment="CENTER">
+                            <Label fx:id="voltageValueLabel" text="220V" styleClass="voltage-value"/>
+                            <Label text="Current Reading" styleClass="voltage-label"/>
+                        </VBox>
+                        
+                        <!-- Status Indicator -->
+                        <VBox styleClass="status-indicator" spacing="10" alignment="CENTER">
+                            <Label fx:id="statusIndicatorLabel" text="🟢" styleClass="status-icon"/>
+                            <Label fx:id="statusTextLabel" text="Eco Mode" styleClass="status-text"/>
+                            <Label fx:id="statusMessageLabel" text="Running efficiently" styleClass="status-message"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                
+                <!-- Voltage Trend Chart -->
+                <VBox styleClass="chart-card" spacing="20" alignment="CENTER">
+                    <Label text="📈 Voltage Trend (Last 24 Hours)" styleClass="card-title"/>
+                    
+                    <LineChart fx:id="voltageChart" styleClass="voltage-chart">
+                        <xAxis>
+                            <CategoryAxis fx:id="timeAxis" label="Time"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="voltageAxis" label="Voltage (V)" lowerBound="180" upperBound="260"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+                
+                <!-- Usage Statistics -->
+                <HBox styleClass="stats-grid" spacing="20" alignment="CENTER">
+                    <VBox styleClass="stat-card" spacing="15" alignment="CENTER">
+                        <Label text="📊" styleClass="stat-icon"/>
+                        <Label text="Average Voltage" styleClass="stat-title"/>
+                        <Label fx:id="averageVoltageLabel" text="218V" styleClass="stat-value"/>
+                    </VBox>
+                    
+                    <VBox styleClass="stat-card" spacing="15" alignment="CENTER">
+                        <Label text="⚡" styleClass="stat-icon"/>
+                        <Label text="Peak Voltage" styleClass="stat-title"/>
+                        <Label fx:id="peakVoltageLabel" text="245V" styleClass="stat-value"/>
+                    </VBox>
+                    
+                    <VBox styleClass="stat-card" spacing="15" alignment="CENTER">
+                        <Label text="🔋" styleClass="stat-icon"/>
+                        <Label text="Efficiency Score" styleClass="stat-title"/>
+                        <Label fx:id="efficiencyScoreLabel" text="85%" styleClass="stat-value"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Tips and Recommendations -->
+                <VBox styleClass="tips-card" spacing="15" alignment="CENTER">
+                    <Label text="💡 Energy Saving Tips" styleClass="card-title"/>
+                    <VBox fx:id="tipsContainer" styleClass="tips-content" spacing="10">
+                        <Label text="• Use LED bulbs to reduce voltage consumption" styleClass="tip-item"/>
+                        <Label text="• Unplug unused devices to maintain stable voltage" styleClass="tip-item"/>
+                        <Label text="• Consider energy-efficient appliances" styleClass="tip-item"/>
+                    </VBox>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+    <!-- Footer Section -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="Customer Voltage Dashboard - Electric Bill Generator" styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

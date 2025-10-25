@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ebg.ui.ConsumerDashboardController" styleClass="main-container">
+    
+    <!-- Enhanced Top Bar with Modern Header -->
+    <top>
+        <HBox styleClass="top-bar">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="⚡" styleClass="logo-icon"/>
+                <VBox spacing="2">
+                    <Label text="ElectricFlow Dashboard" styleClass="app-title"/>
+                    <Label text="Smart Energy Management System" styleClass="welcome-subtitle"/>
+                </VBox>
+            </HBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER_RIGHT" spacing="15">
+                <Button text="👤 Profile" styleClass="top-button"/>
+                <Button text="⚙️ Settings" styleClass="top-button"/>
+                <Button text="🚪 Logout" styleClass="logout-button"/>
+            </HBox>
+        </HBox>
+    </top>
+    
+    <!-- Enhanced Sidebar with Modern Navigation -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220">
+            <VBox styleClass="nav-menu" spacing="8">
+                <Button text="📊 Dashboard" styleClass="nav-button active"/>
+                <Button text="📝 Enter Usage" styleClass="nav-button"/>
+                <Button text="💰 Bill Details" styleClass="nav-button"/>
+                <Button text="📈 Analytics" styleClass="nav-button"/>
+                <Button text="🔧 Settings" styleClass="nav-button"/>
+                <Button text="📋 Reports" styleClass="nav-button"/>
+            </VBox>
+        </VBox>
+    </left>
+    
+    <!-- Enhanced Main Content Area -->
+    <center>
+        <ScrollPane styleClass="main-content" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <VBox styleClass="dashboard-content" spacing="30">
+                
+                <!-- Enhanced Welcome Section with Modern Layout -->
+                <VBox styleClass="welcome-section">
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <VBox spacing="5">
+                            <Label fx:id="welcomeLabel" text="Welcome, User!" styleClass="welcome-title"/>
+                            <Label text="Monitor your energy consumption and optimize your usage" styleClass="welcome-subtitle"/>
+                        </VBox>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <VBox spacing="5" alignment="CENTER_RIGHT">
+                            <Label text="🕒 Last Updated" styleClass="card-title"/>
+                            <Label fx:id="lastUpdatedLabel" text="Just now" styleClass="card-value"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Key Metrics Cards -->
+                <HBox styleClass="metrics-container" spacing="20">
+                    <!-- Current Bill Card -->
+                    <VBox styleClass="metric-card bill-card" spacing="15">
+                        <Label text="Current Bill" styleClass="card-title"/>
+                        <Label fx:id="billAmountLabel" text="₹4,250" styleClass="card-value"/>
+                        <Label fx:id="billDateLabel" text="May 2024" styleClass="card-subtitle"/>
+                        <LineChart fx:id="billChart" styleClass="mini-chart" prefHeight="80">
+                            <xAxis><CategoryAxis /></xAxis>
+                            <yAxis><NumberAxis /></yAxis>
+                        </LineChart>
+                        <Button text="View Details" styleClass="card-button"/>
+                    </VBox>
+
+                    <!-- Carbon Footprint Card -->
+                    <VBox styleClass="metric-card carbon-card" spacing="15">
+                        <Label text="Carbon Footprint" styleClass="card-title"/>
+                        <Label fx:id="carbonLabel" text="320 kg CO₂e" styleClass="card-value"/>
+                        <ProgressIndicator fx:id="carbonProgress" styleClass="carbon-progress" prefHeight="60"/>
+                        <Button text="Explore Options" styleClass="card-button"/>
+                    </VBox>
+
+                    <!-- Usage Forecast Card -->
+                    <VBox styleClass="metric-card forecast-card" spacing="15">
+                        <Label text="Usage Forecast" styleClass="card-title"/>
+                        <LineChart fx:id="forecastChart" styleClass="mini-chart" prefHeight="80">
+                            <xAxis><CategoryAxis /></xAxis>
+                            <yAxis><NumberAxis /></yAxis>
+                        </LineChart>
+                        <VBox styleClass="forecast-details" spacing="5">
+                            <HBox spacing="20">
+                                <VBox alignment="CENTER">
+                                    <Label text="Next Month" styleClass="card-subtitle"/>
+                                    <Label text="450 kWh" styleClass="card-value" style="-fx-font-size: 16px;"/>
+                                </VBox>
+                                <VBox alignment="CENTER">
+                                    <Label text="Trend" styleClass="card-subtitle"/>
+                                    <Label text="↗ +5%" styleClass="card-value" style="-fx-font-size: 16px; -fx-text-fill: #ffc107;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Smart Alerts & Savings -->
+                <VBox styleClass="alerts-section" spacing="15">
+                    <Label text="Smart Insights" styleClass="section-title"/>
+                    <HBox spacing="20">
+                        <VBox styleClass="alert-box" spacing="10">
+                            <HBox spacing="10">
+                                <Label text="⚠️" styleClass="alert-icon"/>
+                                <Label text="Usage Alert" styleClass="alert-title"/>
+                            </HBox>
+                            <Label fx:id="anomalyLabel" text="Your consumption (450 kWh) is 20% higher than usual. Check thermostat settings." styleClass="alert-text" wrapText="true"/>
+                        </VBox>
+                        <VBox styleClass="savings-box" spacing="10">
+                            <Label text="💰 Potential Savings" styleClass="savings-title"/>
+                            <ProgressBar fx:id="savingsProgress" prefHeight="20" styleClass="savings-progress"/>
+                            <Label text="Save up to ₹850 this month" styleClass="savings-percentage"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Enhanced Voltage Monitoring Section with Modern Design -->
+                <VBox styleClass="voltage-section" spacing="20">
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="⚡ Voltage Monitoring" styleClass="section-title"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <VBox spacing="2" alignment="CENTER_RIGHT">
+                            <Label text="🔴 Live Monitoring" styleClass="card-title"/>
+                            <Label text="Real-time Status" styleClass="card-subtitle"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="25">
+                        <VBox styleClass="voltage-box" spacing="15">
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Label text="🔌" styleClass="voltage-icon"/>
+                                <VBox spacing="2">
+                                    <Label text="Live Voltage" styleClass="voltage-title"/>
+                                    <Label text="Real-time monitoring" styleClass="voltage-description"/>
+                                </VBox>
+                            </HBox>
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Label fx:id="voltageLabel" text="220.0 V" styleClass="voltage-value"/>
+                                <VBox spacing="2">
+                                    <Label fx:id="voltageStatusLabel" text="Normal" styleClass="voltage-status"/>
+                                    <Label text="Status: Safe" styleClass="voltage-description"/>
+                                </VBox>
+                            </HBox>
+                            <HBox spacing="10">
+                                <Button text="🧪 Test Alert" onAction="#onTestVoltageAlert" styleClass="test-button"/>
+                                <Button text="⏹️ Stop Monitoring" onAction="#onStopVoltageMonitoring" styleClass="stop-button"/>
+                            </HBox>
+                        </VBox>
+                        <VBox styleClass="voltage-info-box" spacing="15">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="📊" styleClass="voltage-icon"/>
+                                <Label text="Voltage Ranges" styleClass="voltage-info-title"/>
+                            </HBox>
+                            <VBox spacing="8">
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <Label text="✅ Normal:" styleClass="voltage-range-label"/>
+                                    <Label text="220-240V" styleClass="voltage-range-value"/>
+                                </HBox>
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <Label text="⚠️ High/Low:" styleClass="voltage-range-label"/>
+                                    <Label text="180-280V" styleClass="voltage-range-value"/>
+                                </HBox>
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <Label text="🚨 Critical:" styleClass="voltage-range-label"/>
+                                    <Label text="&lt;180V or &gt;280V" styleClass="voltage-range-value"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Usage Trends Chart -->
+                <VBox styleClass="trends-section" spacing="15">
+                    <Label text="Usage Trends &amp; Analytics" styleClass="section-title"/>
+                    <HBox spacing="20">
+                        <LineChart fx:id="usageChart" styleClass="main-chart" prefHeight="300" HBox.hgrow="ALWAYS">
+                            <xAxis><CategoryAxis /></xAxis>
+                            <yAxis><NumberAxis /></yAxis>
+                        </LineChart>
+                        <VBox styleClass="achievement-box" spacing="15" prefWidth="200">
+                            <Label text="🏆" styleClass="trophy-icon"/>
+                            <Label text="Energy Efficiency Achievement" styleClass="achievement-text" textAlignment="CENTER" wrapText="true"/>
+                            <Label text="You've saved 15% energy this month compared to last year!" styleClass="achievement-text" textAlignment="CENTER" wrapText="true"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

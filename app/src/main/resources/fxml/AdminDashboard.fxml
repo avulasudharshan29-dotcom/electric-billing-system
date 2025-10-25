@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ebg.ui.AdminDashboardController">
+    <top>
+        <ToolBar>
+            <Label text="Admin Dashboard" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Button text="Logout" onAction="#onLogout" style="-fx-background-color: #ff6b6b; -fx-text-fill: white;"/>
+        </ToolBar>
+    </top>
+    <center>
+        <VBox spacing="20" alignment="CENTER" prefWidth="800">
+            <Label text="Welcome, Administrator!" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Manage your electric bill generation system" style="-fx-font-size: 14px;"/>
+            
+            <HBox spacing="20" alignment="CENTER">
+                <VBox spacing="15" alignment="CENTER">
+                    <Button text="Admin Panel" onAction="#onOpenAdminPanel" style="-fx-background-color: #4caf50; -fx-text-fill: white; -fx-font-size: 14px; -fx-pref-width: 150; -fx-pref-height: 50;"/>
+                    <Label text="Manage tariff plans, customers, and system settings"/>
+                </VBox>
+                
+                <VBox spacing="15" alignment="CENTER">
+                    <Button text="Enter Usage" onAction="#onEnterUsage" style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-font-size: 14px; -fx-pref-width: 150; -fx-pref-height: 50;"/>
+                    <Label text="Enter monthly consumption readings for customers"/>
+                </VBox>
+                
+                <VBox spacing="15" alignment="CENTER">
+                    <Button text="View Reports" onAction="#onViewReports" style="-fx-background-color: #ff9800; -fx-text-fill: white; -fx-font-size: 14px; -fx-pref-width: 150; -fx-pref-height: 50;"/>
+                    <Label text="Generate and view system reports"/>
+                </VBox>
+            </HBox>
+            
+            <HBox spacing="20" alignment="CENTER">
+                <VBox spacing="15" alignment="CENTER">
+                    <Button text="Customer Management" onAction="#onCustomerManagement" style="-fx-background-color: #9c27b0; -fx-text-fill: white; -fx-font-size: 14px; -fx-pref-width: 150; -fx-pref-height: 50;"/>
+                    <Label text="Add, edit, and manage customer accounts"/>
+                </VBox>
+                
+                <VBox spacing="15" alignment="CENTER">
+                    <Button text="Billing System" onAction="#onBillingSystem" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-size: 14px; -fx-pref-width: 150; -fx-pref-height: 50;"/>
+                    <Label text="Process bills and manage billing cycles"/>
+                </VBox>
+                
+                <VBox spacing="15" alignment="CENTER">
+                    <Button text="System Settings" onAction="#onSystemSettings" style="-fx-background-color: #607d8b; -fx-text-fill: white; -fx-font-size: 14px; -fx-pref-width: 150; -fx-pref-height: 50;"/>
+                    <Label text="Configure system parameters and preferences"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
+
+

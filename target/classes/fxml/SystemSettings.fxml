@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ebg.ui.SystemSettingsController"
+            styleClass="system-settings-window"
+            stylesheets="@../styles/unified-admin-panel.css">
+
+    <!-- Header Section -->
+    <top>
+        <VBox styleClass="header-section">
+            <HBox styleClass="header-content" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="⚙️ System Settings" styleClass="main-title"/>
+                    <Label text="Configure system parameters and application settings" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="❌ Close" onAction="#onClose" styleClass="close-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Main Content Area -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="main-scroll-pane">
+            <VBox alignment="TOP_CENTER" spacing="30" styleClass="main-content">
+                
+                <!-- General Settings Section -->
+                <VBox styleClass="form-section" spacing="20">
+                    <Label text="General Settings" styleClass="section-title"/>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Application Name:" styleClass="label" minWidth="150"/>
+                        <TextField fx:id="appNameField" text="Electric Bill Generator" prefWidth="300"/>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Version:" styleClass="label" minWidth="150"/>
+                        <TextField fx:id="versionField" text="1.0.0" prefWidth="150"/>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Database URL:" styleClass="label" minWidth="150"/>
+                        <TextField fx:id="dbUrlField" text="jdbc:mysql://localhost:3306/ebg" prefWidth="400"/>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Auto-save:" styleClass="label" minWidth="150"/>
+                        <CheckBox fx:id="autoSaveCheckBox" text="Enable automatic saving"/>
+                    </HBox>
+                </VBox>
+
+                <!-- User Interface Settings Section -->
+                <VBox styleClass="form-section" spacing="20">
+                    <Label text="User Interface Settings" styleClass="section-title"/>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Theme:" styleClass="label" minWidth="150"/>
+                        <ComboBox fx:id="themeComboBox" prefWidth="200">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Light"/>
+                                    <String fx:value="Dark"/>
+                                    <String fx:value="Auto"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Language:" styleClass="label" minWidth="150"/>
+                        <ComboBox fx:id="languageComboBox" prefWidth="200">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="English"/>
+                                    <String fx:value="Spanish"/>
+                                    <String fx:value="French"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Font Size:" styleClass="label" minWidth="150"/>
+                        <Slider fx:id="fontSizeSlider" min="10" max="24" value="14" prefWidth="200"/>
+                        <Label fx:id="fontSizeLabel" text="14px" styleClass="label"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Security Settings Section -->
+                <VBox styleClass="form-section" spacing="20">
+                    <Label text="Security Settings" styleClass="section-title"/>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Session Timeout (minutes):" styleClass="label" minWidth="150"/>
+                        <TextField fx:id="sessionTimeoutField" text="30" prefWidth="100"/>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Password Policy:" styleClass="label" minWidth="150"/>
+                        <ComboBox fx:id="passwordPolicyComboBox" prefWidth="200">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Basic"/>
+                                    <String fx:value="Medium"/>
+                                    <String fx:value="Strong"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Two-Factor Auth:" styleClass="label" minWidth="150"/>
+                        <CheckBox fx:id="twoFactorCheckBox" text="Enable two-factor authentication"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Notification Settings Section -->
+                <VBox styleClass="form-section" spacing="20">
+                    <Label text="Notification Settings" styleClass="section-title"/>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Email Notifications:" styleClass="label" minWidth="150"/>
+                        <CheckBox fx:id="emailNotificationsCheckBox" text="Enable email notifications"/>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="SMS Notifications:" styleClass="label" minWidth="150"/>
+                        <CheckBox fx:id="smsNotificationsCheckBox" text="Enable SMS notifications"/>
+                    </HBox>
+                    
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label text="Notification Frequency:" styleClass="label" minWidth="150"/>
+                        <ComboBox fx:id="notificationFrequencyComboBox" prefWidth="200">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Immediate"/>
+                                    <String fx:value="Daily"/>
+                                    <String fx:value="Weekly"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Action Buttons -->
+                <HBox alignment="CENTER" spacing="20" styleClass="action-buttons">
+                    <Button text="💾 Save Settings" onAction="#onSaveSettings" styleClass="save-button"/>
+                    <Button text="🔄 Reset to Defaults" onAction="#onResetDefaults" styleClass="reset-button"/>
+                    <Button text="❌ Cancel" onAction="#onCancel" styleClass="cancel-button"/>
+                </HBox>
+
+                <!-- Status Label -->
+                <Label fx:id="statusLabel" text="Ready" styleClass="status-text" alignment="CENTER"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- Footer Section -->
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER">
+            <Label text="System Settings - Electric Bill Generator" styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
